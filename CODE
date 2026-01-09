@@ -1,0 +1,46 @@
+// Pin configuration
+const int buzzerPin = 8;
+const int buttonPin = A0;
+
+// Thresholds for detecting different buttons
+const int threshold1 = 100; // Button with 10KΩ
+const int threshold2 = 300; // Button with 4.7KΩ
+const int threshold3 = 500; // Button with 1KΩ
+const int threshold4 = 700; // Button with 220Ω
+const int threshold5 = 900; // No button pressed (or very low resistance)
+
+// Notes (in Hz)
+const int noteC = 262;
+const int noteD = 294;
+const int noteE = 330;
+const int noteF = 349;
+const int noteG = 392;
+
+void setup() {
+pinMode(buzzerPin, OUTPUT);
+Serial.begin(9600);
+}
+
+void loop() {
+int value = analogRead(buttonPin);
+Serial.println(value);
+
+if (value < threshold1) {
+playNote(noteC);
+} else if (value < threshold2) {
+playNote(noteD);
+} else if (value < threshold3) {
+playNote(noteE);
+} else if (value < threshold4) {
+playNote(noteF);
+} else if (value < threshold5) {
+playNote(noteG);
+} else {
+noTone(buzzerPin); // No button pressed
+}
+delay(50); // Debounce
+}
+
+void playNote(int frequency) {
+tone(buzzerPin, frequency);
+}
